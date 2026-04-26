@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GM Chess Principles</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <aside class="rail" aria-label="Principle navigator">
+        <div class="brand">
+          <div class="mark">64</div>
+          <div>
+            <h1>GM Principle Lab</h1>
+            <p>400 board puzzles from recurring grandmaster patterns.</p>
+          </div>
+        </div>
+
+        <div class="stats" aria-label="Progress">
+          <div>
+            <span id="score">0</span>
+            <small>score</small>
+          </div>
+          <div>
+            <span id="streak">0</span>
+            <small>streak</small>
+          </div>
+          <div>
+            <span id="seen">0</span>
+            <small>tried</small>
+          </div>
+          <div>
+            <span id="mistakes">0</span>
+            <small>queue</small>
+          </div>
+        </div>
+
+        <div class="queue-actions" aria-label="Replay controls">
+          <button id="allPuzzles" class="queue-button is-active" type="button">All puzzles</button>
+          <button id="replayMistakes" class="queue-button" type="button">Replay mistakes</button>
+        </div>
+
+        <label class="field">
+          <span>Search</span>
+          <input id="search" type="search" placeholder="center, rook, pawn...">
+        </label>
+
+        <div class="tabs" role="tablist" aria-label="Categories">
+          <button class="tab is-active" data-filter="All" type="button">All</button>
+          <button class="tab" data-filter="Opening" type="button">Opening</button>
+          <button class="tab" data-filter="Middlegame" type="button">Middle</button>
+          <button class="tab" data-filter="Endgame" type="button">Endgame</button>
+          <button class="tab" data-filter="Defense" type="button">Defense</button>
+        </div>
+
+        <ol id="principleList" class="principle-list"></ol>
+      </aside>
+
+      <section class="stage" aria-live="polite">
+        <header class="topbar">
+          <div>
+            <span id="category" class="tag">Opening</span>
+            <h2 id="title">Loading...</h2>
+          </div>
+          <div class="actions">
+            <button id="prev" class="icon-button" type="button" aria-label="Previous principle" title="Previous">‹</button>
+            <button id="next" class="icon-button" type="button" aria-label="Next principle" title="Next">›</button>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <section class="board-panel" aria-label="Chess board">
+            <div class="board-shell">
+              <div class="opponent">
+                <div class="avatar" aria-hidden="true"></div>
+                <strong>Opponent</strong>
+              </div>
+              <div class="board-frame">
+                <div class="ranks" aria-hidden="true">
+                  <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                </div>
+                <div id="board" class="board"></div>
+                <div class="files" aria-hidden="true">
+                  <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="quiz-panel" aria-label="Puzzle">
+            <p id="prompt" class="prompt"></p>
+            <div id="options" class="options"></div>
+            <div id="feedback" class="feedback" hidden></div>
+            <button id="continue" class="primary" type="button">Next puzzle</button>
+          </section>
+        </div>
+
+        <section class="insight">
+          <h3>Lesson</h3>
+          <p id="principleText"></p>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
